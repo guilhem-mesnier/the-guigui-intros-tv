@@ -112,3 +112,46 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background
 /* 25/12 : les boutons du défileur tiennent sur une ligne au téléphone */
 @media (max-width:480px){.bt{flex-wrap:nowrap;gap:7px}.bt .b:not(.ic){padding-inline:15px;white-space:nowrap}.bt .b.ic{flex:none;width:44px;height:44px;padding:0}}
 @media (max-width:480px){.cde{gap:6px}.cde .vo.dit{flex:none;font-size:14px;padding-inline:11px;white-space:nowrap}.cde .pos{min-width:24px}}
+/* ================= version 4 ================= */
+/* la fiche : la vidéo dans un rectangle arrondi, le titre et les infos dessous, « À suivre » à côté */
+.fiche{position:relative;isolation:isolate;margin-top:calc(-1*(var(--haut) + var(--sat)));padding-top:calc(var(--haut) + var(--sat) + 16px)}
+.f-2{display:grid;grid-template-columns:minmax(0,max(54vw,calc((100dvh - var(--haut) - 250px)*1.7778))) clamp(310px,28vw,760px);grid-template-rows:auto auto 1fr;justify-content:space-between;column-gap:clamp(20px,2.2vw,52px);padding:0 var(--g)}
+.f-v{grid-column:1;border-radius:22px;overflow:hidden;background:#000;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 34px 60px -34px rgba(0,0,0,.8);--plein:#fff;--surplein:#0b1130}.f-v .cadre{border-radius:0}.f-v.v .cadre{width:min(100%,calc(66dvh*var(--rn)))}.f-v .cde{padding:9px 14px 10px}
+.f-p{position:relative;display:block;width:100%;aspect-ratio:16/9;cursor:pointer}.f-p img{width:100%;height:100%;object-fit:cover}.f-v.v .f-p img{object-fit:contain}.f-p span{position:absolute;inset:0;margin:auto;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b1130;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s}.f-p:hover span{transform:scale(1.08)}.f-p span svg{width:36px;height:36px}
+.f-in{grid-column:1;display:block;width:auto;min-height:0;padding:20px 0 0}.f-in h1{font-size:clamp(28px,2.7vw,58px);line-height:1.08;text-wrap:balance}.f-in .s{font-weight:700;font-size:clamp(18px,1.35vw,28px);margin-top:6px}.f-in .c{font-size:clamp(18px,1.25vw,25px);line-height:1.45;margin-top:18px;max-width:58em}.f-in .boutons,.f-in .bt{margin-top:18px}
+.f-o{grid-column:1;min-width:0}.f-o .onglets{padding:0;margin-top:26px}.f-o .det{padding:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.f-o .chap{padding-inline:0}
+.f-d{grid-column:2;grid-row:1/span 3;min-width:0}.f-d h2{font-size:clamp(24px,1.7vw,38px);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}.f-d ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.su{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:14px;align-items:center;padding:7px;border-radius:18px;transition:background .2s}.su:hover{background:var(--bloc)}.i4{position:relative;display:block;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#0b0f22}.i4 img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.su:hover .i4 img{transform:scale(1.05)}.i4 em{position:absolute;right:6px;bottom:6px;padding:1px 8px;border-radius:8px;background:rgba(0,0,0,.82);color:#fff;font-style:normal;font-weight:700;font-size:15px;line-height:1.45}.su strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:clamp(17px,1.15vw,25px);line-height:1.22}.su small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(15.5px,1vw,21px);line-height:1.3;margin-top:3px;color:var(--t2)}
+@media(max-width:1000px){.f-2{display:flex;flex-direction:column;align-items:stretch}.f-in{order:1}.f-d{order:2;padding-top:30px}.f-o{order:3}.f-in h1{font-size:clamp(27px,5vw,46px)}.f-in .c{font-size:19px}.f-d ol{grid-template-columns:1fr 1fr;gap:8px 14px}}
+@media(max-width:640px){.fiche{padding-top:calc(var(--haut) + var(--sat) + 8px)}.f-2{padding:0 14px}.f-v{border-radius:18px}.f-v .cde{padding:7px 9px 8px}.f-p span{width:68px;height:68px}.f-in{padding-top:16px}.f-d ol{grid-template-columns:1fr}.su{padding:5px 0}.f-in .boutons,.f-in .bt{flex-wrap:nowrap}}
+/* les clips : la tranche verticale du centre remplit la carte, et tout l'écran du téléphone */
+.cv,#fp{container-type:size}
+[data-cad=rempli] .cv .ecr{position:absolute;top:0;height:100%;width:auto;transform:none;justify-self:auto;left:clamp(calc(100cqw - 100cqh*var(--rv,1.7778)),calc(50cqw - var(--cx,.5)*100cqh*var(--rv,1.7778)),0px)}
+#fp[data-cad=rempli] .lect{--H:calc(100cqh*var(--z,1));--W:calc(var(--H)*var(--rn,1.7778));position:absolute;aspect-ratio:auto;transform:none;height:var(--H);width:var(--W);top:calc(50cqh - var(--H)/2);left:clamp(calc(100cqw - var(--W)),calc(50cqw - var(--cx,.5)*var(--W)),0px);transition:left 1.4s cubic-bezier(.4,0,.2,1)}#fp[data-cad=rempli] .cadre{width:100%;height:100%;aspect-ratio:auto}
+.sortie{display:none}
+/* le téléphone couché : l'image entière, en hauteur, les boutons au bord, et le doigt fait toujours défiler */
+@media(max-height:520px) and (orientation:landscape){.clips #haut,.clips #bas,.fls{display:none!important}.sortie{display:grid;place-items:center;position:fixed;z-index:13;left:max(10px,var(--sal));top:10px;width:46px;height:46px;border-radius:50%;background:rgba(10,14,34,.6)}.sortie img{width:36px;height:36px}
+.fx{display:block;padding:0;isolation:auto}.fdf{z-index:0}.fx::after{content:none}.cv,[data-cad=large] .cv,[data-cad=large] .fx:not(.vert) .cv{z-index:1;position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;box-shadow:none}#fp{border-radius:0}
+.ecr,[data-cad=rempli] .cv .ecr{position:absolute;top:0;height:100%;width:auto;aspect-ratio:var(--rv,1.7778);left:50%;transform:translateX(-50%)}#fp .lect,#fp[data-cad=rempli] .lect{position:absolute;top:0;height:100cqh;width:calc(100cqh*var(--rn,1.7778));left:50%;transform:translateX(-50%);transition:none}#fp .cadre,#fp[data-cad=rempli] .cadre{width:100%;height:100%;aspect-ratio:auto}
+.fx .tx{position:absolute;z-index:12;left:max(14px,var(--sal));right:auto;bottom:16px;max-width:40%;padding:0;text-shadow:0 1px 8px #000}.fx .tx>small,.fx p,.fx .du{display:none}.fx h2{font-size:19px;margin:0}.fx .bt{margin-top:6px}.fx .bt>a{min-height:36px;padding:0 14px;font-size:15px}
+.acs{position:absolute;z-index:12;right:max(8px,var(--sar));bottom:auto;top:50%;transform:translateY(-50%);gap:7px}.ac{width:44px}.ac small{display:none}.ac span{width:42px}.avance,.prog{margin-top:0}}
+:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+.f-amb{position:absolute;inset:-60px 0 auto;width:100%;height:min(80vw,1050px);object-fit:cover;filter:blur(80px) brightness(.5) saturate(1.4);z-index:-1;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}@media(prefers-color-scheme:light){.f-amb{filter:blur(80px) saturate(1.2);opacity:.3}}
+.f-in .s,.f-in .c{color:var(--t)}.f-in .dapres{margin-top:18px}
+/* téléphone : un voile sombre derrière le texte et les boutons, par-dessus la vidéo */
+@media(max-width:760px) and (orientation:portrait){.fx{isolation:auto}.fdf{z-index:0}.cv{z-index:1}.fx::after{content:"";position:absolute;inset:48% 0 0;z-index:12;pointer-events:none;background:linear-gradient(transparent,rgba(2,3,12,.62) 38%,rgba(2,3,12,.92))}.fx .tx,.acs{z-index:13}}
+@media(max-height:520px) and (orientation:landscape){.fx .tx{bottom:28px}.ac[data-c=cad]{display:none}}
+@media(prefers-color-scheme:light){.f-in .dapres img{filter:brightness(0)}}
+/* « clip » et non « hidden » : sinon l'image large retient le doigt et les clips ne défilent plus */
+.fx,.cv,.ecr,#fp,#fp .cadre{overflow:clip}
+/* le lecteur laisse passer le doigt ; seul le lien d'un message reste cliquable */
+#fp *,#fp .refus{pointer-events:none!important}#fp .refus a{pointer-events:auto!important}
+/* le lecteur est posé dans le défileur, pas au-dessus : le doigt posé sur la vidéo fait défiler */
+#fp{position:absolute}
+/* tablette debout : la carte et les boutons côte à côte, le texte dessous */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.fx{--ch:min(calc(100dvh - var(--haut) - 240px),calc(62vw*1.7778));--cw:calc(var(--ch)*.5625);grid-template-columns:var(--cw) auto;justify-content:center;align-content:center}.fx .tx{grid-column:1/-1;grid-row:2;padding:0;max-width:calc(var(--cw) + 110px)}.fls{display:none}}
+/* fiche, téléphone couché : la vidéo et ses commandes tiennent dans l'écran */
+@media(max-height:520px) and (orientation:landscape){.fiche{padding-top:calc(var(--haut) + var(--sat) + 4px)}.f-v{width:min(100%,calc((100dvh - var(--haut) - 84px)*1.7778));margin-inline:auto}}
+@media(max-height:520px) and (orientation:landscape){.fiche{padding-top:calc(var(--haut) + var(--sat) + 12px)}.f-v .cache-tel,.f-v .t1{display:none!important}.f-v .cde{padding:6px 10px 7px}.f-v .cde .vo.dit{font-size:15px;padding-inline:13px}}
+/* Téléphone : le bouton du son en rond, jamais coupé, 25 décembre 2026 */
+@media(max-width:480px){.scene .bt .b:has(>span):not(.pl){flex:none;width:44px;height:44px;min-height:44px;padding:0}.scene .bt{flex-wrap:wrap}.scene .bt .b:not(.ic):not(:has(>span)){flex:1 1 46%}.scene .bt .b:not(.pl)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
