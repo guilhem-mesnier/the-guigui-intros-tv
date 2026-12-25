@@ -111,3 +111,4 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background
 
 /* 25/12 : les boutons du défileur tiennent sur une ligne au téléphone */
 @media (max-width:480px){.bt{flex-wrap:nowrap;gap:7px}.bt .b:not(.ic){padding-inline:15px;white-space:nowrap}.bt .b.ic{flex:none;width:44px;height:44px;padding:0}}
+@media (max-width:480px){.cde{gap:6px}.cde .vo.dit{flex:none;font-size:14px;padding-inline:11px;white-space:nowrap}.cde .pos{min-width:24px}}
